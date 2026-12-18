@@ -1,0 +1,41 @@
+name: Delete old videos
+
+on:
+  schedule:
+    - cron: "30 18 * * *"   # dhinamum IST 12:00 AM (UTC 18:30)
+  workflow_dispatch:         # manual-a run panna button
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Delete videos older than 2 days
+        env:
+          TZ: Asia/Kolkata
+        run: |
+          CUTOFF=$(date -d "2 days ago" +%Y-%m-%d)
+          echo "Cutoff date: $CUTOFF"
+
+          find . -path ./.git -prune -o -type f -name "????-??-??.mp4" -print | while read -r f; do
+            d=$(basename "$f" .mp4)
+            if [[ "$d" < "$CUTOFF" || "$d" == "$CUTOFF" ]]; then
+              echo "Deleting $f"
+              git rm -q "$f"
+            fi
+          done
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then
+            echo "Delete panna edhuvum illa"
+          else
+            git commit -m "Auto-delete videos older than 2 days"
+            git push
+          fi
