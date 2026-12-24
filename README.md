@@ -11,3 +11,10 @@
 ## Read the daily forecast in English
 
 Open the [English daily horoscope and Tamil calendar](https://rasipalan365.pages.dev/en) and select the date shown in the video to compare all twelve Moon signs.
+
+
+## 2027 வீடியோக்களுடன் படிக்க
+
+ஒரு நாளின் பலனை அந்த மாதத்தின் மற்ற தேதிகளுடன் ஒப்பிட [2027 ராசிபலன் பட்டியலில்](https://rasipalan365.pages.dev/2027-rasipalan) உங்கள் ராசியைத் தேர்வு செய்யுங்கள். மாதத்தைத் திறந்து வீடியோவின் தேதியைத் தொட்டால் அன்றைய நல்ல நேரத்தையும் பார்க்கலாம்.
+
+[Explore the 2027 Moon sign calendars in English](https://rasipalan365.pages.dev/horoscope-2027) to compare daily entries across all twelve months.
